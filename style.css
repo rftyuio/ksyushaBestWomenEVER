@@ -1,0 +1,193 @@
+* { box-sizing: border-box; font-family: 'Courier New', monospace; }
+
+body {
+  margin: 0;
+  background: black;
+  color: #00ff9c;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#app {
+  height: 100vh;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* Верхняя строка / подвал */
+#topbar, #footerbar {
+  font-size: 12px;
+  opacity: 0.75;
+  user-select: none;
+  white-space: pre-line;
+}
+#topbar { min-height: 16px; }
+#footerbar { min-height: 16px; text-align: right; }
+
+#screen {
+  white-space: pre-line;
+  font-size: 18px;
+  line-height: 1.55;
+  z-index: 2;
+}
+
+/* Кнопки */
+button {
+  background: #00ff9c;
+  color: black;
+  border: none;
+  padding: 14px;
+  margin-top: 10px;
+  font-size: 16px;
+  border-radius: 10px;
+  width: 100%;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease, opacity 0.12s ease;
+}
+button:hover { transform: translateY(-1px); filter: brightness(1.05); }
+button:active { transform: translateY(1px); filter: brightness(0.98); }
+button.secondary { background: transparent; color: inherit; border: 1px solid rgba(0,255,156,0.35); }
+button:disabled { opacity: 0.7; cursor: default; }
+
+input {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: none;
+}
+
+/* Глитч */
+.glitch { animation: glitch 0.15s infinite; }
+@keyframes glitch {
+  0% { transform: translate(0); }
+  25% { transform: translate(2px, -2px); }
+  50% { transform: translate(-2px, 2px); }
+  75% { transform: translate(1px, -1px); }
+}
+
+/* ====== ФИНАЛЬНЫЙ РЕЖИМ (cinematic) ====== */
+body.light {
+  background: radial-gradient(1200px 700px at 50% 35%, #ffffff, #ffe6f0 45%, #fff1f8 75%);
+  color: #111;
+  animation: glow 6s infinite alternate;
+}
+@keyframes glow {
+  from { filter: brightness(1); }
+  to   { filter: brightness(1.06); }
+}
+
+/* Большое пульсирующее сердце на фоне */
+body.light::before {
+  content: "❤";
+  position: fixed;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  font-size: min(62vw, 520px);
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
+  animation: breathe 2.6s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.075; }
+  50%      { transform: translate(-50%, -50%) scale(1.05); opacity: 0.095; }
+}
+
+/* Карточка “дорогой” финал */
+body.light #screen {
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.18);
+  padding: 18px 16px;
+  backdrop-filter: blur(10px);
+}
+
+/* Плавное “просыпание” */
+.wake {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(8px);
+  animation: wakeIn 1.15s ease forwards;
+}
+@keyframes wakeIn {
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+/* Подсказка */
+.hint {
+  opacity: 0.75;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+/* Сердечки */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  animation: floatUp 4s linear forwards;
+  opacity: 0.9;
+  z-index: 3;
+}
+@keyframes floatUp {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(-110vh) scale(1.6); opacity: 0; }
+}
+
+/* ===== Smooth transitions (чтобы не появлялось резко) ===== */
+#screen, #controls {
+  transition: opacity .22s ease, transform .22s ease, filter .22s ease;
+}
+.fade-out {
+  opacity: 0;
+  transform: translateY(6px);
+  filter: blur(2px);
+}
+.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* ===== Mobile polish ===== */
+@media (max-width: 420px) {
+  #app { padding: 12px; }
+
+  #screen {
+    font-size: 16px;
+    line-height: 1.5;
+    padding: 14px 12px;
+    border-radius: 16px;
+  }
+
+  button {
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 12px;
+  }
+
+  input {
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 12px;
+  }
+
+  #topbar, #footerbar { font-size: 11px; opacity: 0.7; }
+  .hint { font-size: 11px; }
+
+  body.light::before {
+    font-size: min(78vw, 420px);
+    opacity: 0.06;
+  }
+}
+
+@media (max-width: 330px) {
+  #screen { font-size: 15px; }
+  body.light::before { opacity: 0.05; }
+}
